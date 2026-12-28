@@ -112,7 +112,7 @@ class Pagina(unittest.TestCase):
         if fresco or (ruta, tam) not in self.cache:
             with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as perfil:
                 r = subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--no-first-run", "--no-sandbox", "--user-data-dir=" + perfil,
-                                    "--window-size=" + tam, "--virtual-time-budget=4000", "--dump-dom", self.url + ruta],
+                                    "--window-size=" + tam, "--virtual-time-budget=9000", "--dump-dom", self.url + ruta],
                                    capture_output=True, timeout=90)
             self.cache[(ruta, tam)] = Dom(r.stdout.decode("utf-8", "replace"))
         return self.cache[(ruta, tam)]

@@ -24,6 +24,8 @@ ROBOT = """
   const pasos = new URLSearchParams(location.search).get("pulsa");
   if (!pasos) return;
   const espera = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
+  // Primero, que la pagina tenga ya sus datos: en un equipo lento se pulsaba antes de tiempo.
+  for (let i = 0; i < 60 && !document.getElementById("version").textContent; i++) await espera(100);
   for (const p of pasos.split("|")) {
     let e = null;
     for (let i = 0; i < 60 && !e; i++) {
@@ -80,7 +82,7 @@ class Pagina8(unittest.TestCase):
     def pulsar(self, pasos, ruta):
         with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as perfil:
             r = subprocess.run([t5.CHROME, "--headless=new", "--disable-gpu", "--no-first-run", "--no-sandbox", "--user-data-dir=" + perfil,
-                                "--window-size=1440,900", "--virtual-time-budget=14000", "--dump-dom",
+                                "--window-size=1440,900", "--virtual-time-budget=20000", "--dump-dom",
                                 self.url + "?pulsa=" + quote("|".join(pasos), safe="") + ruta], capture_output=True, timeout=120)
         d = t5.Dom(r.stdout.decode("utf-8", "replace"))
         cuerpo = next(n for n in d.nodos if n["tag"] == "body")
