@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Instalar Atalaya</title>
+<link rel="icon" href="/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/asistente.css">
+<script src="/asistente.js" defer></script>
+</head>
+<body>
+<aside>
+  <img src="/logo.svg" alt="" width="112" height="112">
+  <p class="marca">Atalaya <span id="version"></span></p>
+  <ol id="pasos"></ol>
+</aside>
+<main>
+  <section id="p-inicio" hidden>
+    <h1 id="in-titulo">Vigila la red de tu equipo</h1>
+    <p>Atalaya te dice qué programas hablan con Internet, quién puede llegar a tu equipo y si algo se sale de lo normal. Todo se queda en este ordenador.</p>
+    <dl id="in-equipo"></dl>
+    <p id="in-aviso" class="aviso" hidden></p>
+  </section>
+
+  <section id="p-opciones" hidden>
+    <h1>Cómo la quieres</h1>
+    <label for="op-destino">Carpeta de Atalaya</label>
+    <input id="op-destino" type="text" autocomplete="off" spellcheck="false">
+    <div class="casillas">
+      <label><input id="op-acceso" type="checkbox" checked><span>Acceso directo en el escritorio</span></label>
+      <label><input id="op-captura" type="checkbox" checked><span>Captura diaria de 90 segundos<small id="op-tshark"></small></span></label>
+      <label><input id="op-arranque" type="checkbox"><span>Vigilar desde que enciendo el equipo<small>Sin marcar, vigila desde que abres Atalaya hasta que apagas.</small></span></label>
+    </div>
+    <label for="op-copia">Carpeta para la copia de seguridad, si quieres una</label>
+    <input id="op-copia" type="text" autocomplete="off" spellcheck="false">
+    <p class="nota">Mejor en otro disco. Puedes ponerla después en Historial.</p>
+    <details id="op-rescate"><summary>Recuperar una copia que ya tengo</summary>
+      <label for="op-recuperar">Fichero .zip de la copia</label>
+      <input id="op-recuperar" type="text" autocomplete="off" spellcheck="false">
+    </details>
+    <p id="op-error" class="error" role="alert" hidden></p>
+  </section>
+
+  <section id="p-quitar" hidden>
+    <h1>Quitar Atalaya</h1>
+    <p>Se quitan el programa, sus accesos directos y la captura diaria.</p>
+    <p class="ruta" id="qu-donde"></p>
+    <div class="casillas"><label><input id="qu-datos" type="checkbox"><span>Borrar también mis datos<small>Capturas, vigilancia e informes. No se pueden recuperar, salvo que tengas copia.</small></span></label></div>
+  </section>
+
+  <section id="p-marcha" hidden>
+    <h1 id="ma-titulo"></h1>
+    <ul id="ma-pasos" aria-live="polite"></ul>
+    <p id="ma-error" class="error" role="alert" hidden></p>
+  </section>
+
+  <section id="p-fin" hidden>
+    <h1 id="fi-titulo"></h1>
+    <p id="fi-texto"></p>
+    <ul id="fi-avisos"></ul>
+  </section>
+
+  <footer><button id="atras" type="button">Atrás</button><button id="cerrar" type="button">Cancelar</button><button id="seguir" class="principal" type="button">Continuar</button></footer>
+</main>
+</body>
+</html>

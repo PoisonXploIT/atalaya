@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atalaya</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48 64x64" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#242528">
+<link rel="stylesheet" href="/estilo.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<header>
+  <a class="marca" href="#/hoy">
+    <svg width="26" height="30" viewBox="0 0 26 30" aria-hidden="true"><path d="M13 1l4 4H9z M9 7h8v5H9z M8 14h10l3 14H5z" fill="#f3f3f1"/><path d="M19 8l7-3v9l-7-3z" fill="#8b8e94"/></svg>
+    <span>Atalaya</span>
+    <small id="version"></small>
+  </a>
+  <nav aria-label="Secciones">
+    <a data-vista="hoy" href="#/hoy">Hoy</a>
+    <a data-vista="vigilancia" href="#/vigilancia">Vigilancia</a>
+    <a data-vista="puertas" href="#/puertas">Puertas</a>
+    <a data-vista="frontera" href="#/frontera">Frontera</a>
+    <a data-vista="equipo" href="#/equipo">Equipo</a>
+    <a data-vista="historial" href="#/historial">Historial</a>
+  </nav>
+  <p id="aviso" role="status"></p>
+  <a id="netwatch" class="boton" target="_blank" rel="noopener" title="Vigila las salidas a la IA en la nube. Se abre en otra pestaña.">AI NetWatch</a>
+  <button id="preguntar" type="button">Ayuda</button>
+  <button id="capturar" class="principal" type="button">Capturar ahora</button>
+</header>
+
+<main>
+  <p id="error" role="alert" hidden></p>
+
+  <section id="v-hoy" hidden>
+    <div class="veredicto">
+      <div>
+        <p id="cuando" class="suave"></p>
+        <h1 id="titulo"></h1>
+        <p id="texto"></p>
+      </div>
+      <dl id="cifras"></dl>
+    </div>
+    <div class="cuerpo">
+      <section class="cruce">
+        <h2>Quién cruzó la frontera</h2>
+        <div id="con-datos">
+          <div class="fila cabecera"><span></span><span>Salió de este equipo</span><span></span><span>Entró de Internet</span></div>
+          <div id="procesos"></div>
+        </div>
+        <div id="sin-datos" hidden>
+          <p><strong>No hay datos de Internet de este día</strong></p>
+          <p>No es que no saliera nada: es que no se pudo mirar.</p>
+          <a class="boton" href="#/hoy">Ver la última captura</a>
+        </div>
+      </section>
+      <section class="pendiente">
+        <h2>Qué conviene mirar</h2>
+        <div id="mirar"></div>
+        <p class="enlaces"><a id="mas" href="#/equipo"></a></p>
+      </section>
+    </div>
+    <section class="ritmo">
+      <div>
+        <h2>Llamadas sin respuesta por minuto</h2>
+        <p id="ri-frase" class="suave"></p>
+        <div id="grafica"></div>
+      </div>
+      <div>
+        <h2 id="ri-titulo"></h2>
+        <ul id="ri-partes"></ul>
+      </div>
+    </section>
+  </section>
+
+  <section id="v-vigilancia" hidden>
+    <div class="titulo-fila">
+      <div><h1 id="vi-titulo"></h1><p id="vi-frase" class="entrada"></p></div>
+      <div class="acciones"><button id="vi-antes" type="button">Día anterior</button><button id="vi-despues" type="button">Día siguiente</button></div>
+    </div>
+    <div id="vi-horas" role="img"></div>
+    <p id="vi-pie" class="suave"></p>
+    <div class="cuerpo">
+      <section>
+        <div class="titulo-fila"><h2 id="vi-que"></h2><a id="vi-volver" href="#/vigilancia">Ver todos los programas</a></div>
+        <table>
+          <thead id="vi-cabeza"></thead>
+          <tbody id="vi-filas"></tbody>
+        </table>
+        <div class="paginas"><span id="vi-rango" class="suave"></span><button id="vi-pag-antes" type="button">Anterior</button><button id="vi-pag-despues" type="button">Siguiente</button></div>
+      </section>
+      <section>
+        <h2 id="vi-avisos-titulo">Avisos</h2>
+        <div id="vi-avisos"></div>
+        <div id="vi-ajustes">
+          <label><input id="vi-ventanas" type="checkbox"><span>Avisarme en Windows si pasa algo serio</span></label>
+          <label><input id="vi-arranque" type="checkbox"><span>Vigilar desde que enciendo el PC</span></label>
+          <p id="vi-cuando" class="suave"></p>
+          <p class="enlaces"><button id="vi-probar" type="button" class="enlace">Probar un aviso</button><button id="vi-normales" type="button" class="enlace"></button></p>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <section id="v-puertas" hidden>
+    <div class="titulo-fila">
+      <div><h1 id="pu-titulo"></h1><p id="pu-frase" class="entrada"></p></div>
+      <div class="acciones"><button id="pu-mirar" type="button">Mirar otra vez</button></div>
+    </div>
+    <div id="pu-filtros" role="group" aria-label="Filtrar puertas"></div>
+    <table>
+      <thead><tr><th scope="col" class="a18">Programa</th><th scope="col" class="a8 num">Puerto</th><th scope="col" class="sep ancho">Qué es</th><th scope="col" class="a18 llega">Quién puede llegar</th><th scope="col" class="a18 ancho">Clave</th><th scope="col" class="a12 ancho"></th></tr></thead>
+      <tbody id="pu-filas"></tbody>
+    </table>
+    <div class="paginas"><span id="pu-rango" class="suave"></span><button id="pu-antes" type="button">Anterior</button><button id="pu-despues" type="button">Siguiente</button></div>
+    <p id="pu-red" class="suave"></p>
+  </section>
+
+  <section id="v-frontera" hidden>
+    <h1>Destinos en Internet</h1>
+    <p id="fr-resumen" class="entrada"></p>
+    <div id="fr-filtros" role="group" aria-label="Filtrar destinos"></div>
+    <table>
+      <thead><tr><th scope="col" class="a40">Destino</th><th scope="col" class="a18">Programa</th><th scope="col" class="ancho">Tipo</th><th scope="col" class="a12 num">Salió</th><th scope="col" class="a12 num">Entró</th></tr></thead>
+      <tbody id="fr-filas"></tbody>
+    </table>
+    <div class="paginas"><span id="fr-rango" class="suave"></span><button id="fr-antes" type="button">Anterior</button><button id="fr-despues" type="button">Siguiente</button></div>
+  </section>
+
+  <section id="v-equipo" hidden>
+    <h1>Dentro de este equipo</h1>
+    <p class="entrada">Lo que tus programas hablan entre ellos, sin salir a Internet.</p>
+    <h2>Comprobaciones</h2>
+    <div id="checks"></div>
+    <div class="dos">
+      <section>
+        <h2>Puertos que rechazan conexiones</h2>
+        <table>
+          <thead><tr><th scope="col" class="a18">Puerto</th><th scope="col" class="a40">Servicio</th><th scope="col" class="num">Intentos</th><th scope="col" class="num">Rechazos</th></tr></thead>
+          <tbody id="puertos"></tbody>
+        </table>
+      </section>
+      <section>
+        <h2>Servicios con más tráfico</h2>
+        <table>
+          <thead><tr><th scope="col" class="a18">Puerto</th><th scope="col" class="a40">Servicio</th><th scope="col" class="num">Conexiones</th><th scope="col" class="num">Servido</th></tr></thead>
+          <tbody id="servicios"></tbody>
+        </table>
+      </section>
+    </div>
+  </section>
+
+  <section id="v-historial" hidden>
+    <div class="titulo-fila">
+      <div><h1>Historial de capturas</h1><p id="hi-resumen" class="entrada"></p></div>
+      <div class="acciones"><button id="copia" type="button"></button><button id="papelera" type="button" hidden></button><button id="borrar" type="button" disabled>Borrar</button></div>
+    </div>
+    <div id="hi-elegir" role="group" aria-label="Elegir capturas para borrar"></div>
+    <table>
+      <thead><tr><th scope="col" class="a5"><input id="hi-todas" type="checkbox" aria-label="Elegir todas las de esta página"></th><th scope="col" class="a30">Día</th><th scope="col" class="a12 ancho">Vigilado</th><th scope="col" class="num a18">Rechazos por minuto</th><th scope="col" class="a22 sep">Internet</th><th scope="col">Informe</th></tr></thead>
+      <tbody id="hi-filas"></tbody>
+    </table>
+    <div class="paginas"><span id="hi-rango" class="suave"></span><button id="hi-antes" type="button">Anterior</button><button id="hi-despues" type="button">Siguiente</button></div>
+  </section>
+</main>
+
+<dialog id="ayuda" aria-labelledby="ay-titulo">
+  <div class="titulo-fila"><h2 id="ay-titulo"></h2><button id="ay-cerrar" type="button">Cerrar</button></div>
+  <dl data-ayuda="hoy">
+    <dt>Frontera</dt><dd>La línea entre tu equipo e Internet. A un lado, lo que envía cada programa; al otro, lo que recibe.</dd>
+    <dt>Sin explicar</dt><dd>Un destino que no es de uso conocido y mueve más de lo normal, o usa un puerto raro.</dd>
+    <dt>Llamadas sin respuesta</dt><dd>Un programa tuyo llama a otro de tu equipo que está apagado. No es un ataque.</dd>
+  </dl>
+  <dl data-ayuda="vigilancia">
+    <dt>Vigilancia</dt><dd>Cada 5 segundos se apunta qué programa está conectado con quién. No se graba el contenido ni cuánto se envía.</dd>
+    <dt>Cuándo vigila</dt><dd>Desde que abres Atalaya hasta que apagas el PC, aunque cierres el navegador. Tras encender el PC, ábrela con su acceso directo.</dd>
+    <dt>Aviso</dt><dd>Alguien entra desde Internet, se abre una puerta nueva, un programa que solo debería hablar dentro sale fuera, o falla la captura diaria.</dd>
+    <dt>Es normal</dt><dd>Dile a Atalaya que algo lo conoces y no te avisará más de eso. Se puede quitar.</dd>
+  </dl>
+  <dl data-ayuda="puertas">
+    <dt>Puerta</dt><dd>Un programa tuyo que acepta conexiones de otros aparatos. Pulsa su nombre para saber qué es y cómo cerrarla.</dd>
+    <dt>Tu Tailscale</dt><dd>Solo llegan los aparatos de tu cuenta, y el camino va cifrado. El riesgo es que alguien use uno de ellos.</dd>
+    <dt>Tu red</dt><dd>Llega cualquiera conectado a la misma Wi-Fi o cable, también las visitas.</dd>
+  </dl>
+  <dl data-ayuda="frontera">
+    <dt>Uso normal</dt><dd>Servicios conocidos: navegación, IA en la nube, actualizaciones.</dd>
+    <dt>Normal para ti</dt><dd>Lo marcaste con «Es normal».</dd>
+    <dt>Poco volumen</dt><dd>Destinos sin nombre conocido que casi no mueven datos.</dd>
+    <dt>Fuga o entrada</dt><dd>Un programa que solo debería hablar dentro del equipo sale a Internet, o alguien de fuera intenta entrar.</dd>
+  </dl>
+  <dl data-ayuda="equipo">
+    <dt>Puerto</dt><dd>La puerta por la que un programa atiende a otros. Si está apagado, la llamada se rechaza.</dd>
+    <dt>Revisar</dt><dd>Se sale de lo que es normal en tu equipo. Suele ser algo que ordenar, no un peligro.</dd>
+    <dt>Sin datos</dt><dd>No se pudo comprobar. No quiere decir que esté bien.</dd>
+  </dl>
+  <dl data-ayuda="historial">
+    <dt>Captura</dt><dd>90 segundos de vigilancia. Hay una automática al día; las que lanzas tú llevan «prueba».</dd>
+    <dt>Lo normal</dt><dd>Sale de tus últimas 14 capturas diarias. Las pruebas no cuentan.</dd>
+    <dt>Copia de seguridad</dt><dd>Una al día en el disco que elijas, si está conectado y Atalaya abierta. Guarda las 14 últimas.</dd>
+    <dt>Papelera</dt><dd>Lo que borras va ahí y se puede recuperar hasta que la vacíes.</dd>
+  </dl>
+  <h3>Pregunta al modelo local</h3>
+  <div id="ay-sugeridas"></div>
+  <form id="ay-form"><label for="ay-pregunta">Tu pregunta</label><div><input id="ay-pregunta" type="text" maxlength="300" autocomplete="off"><button id="ay-enviar" class="principal" type="submit">Preguntar</button></div></form>
+  <div id="ay-respuesta" aria-live="polite"></div>
+  <p id="ay-pie" class="suave"></p>
+</dialog>
+
+<dialog id="ventana" aria-labelledby="ven-titulo">
+  <h2 id="ven-titulo"></h2>
+  <div id="ven-cuerpo"></div>
+  <p id="ven-pie" class="suave"></p>
+  <div class="paginas"><span></span><button id="ven-cerrar" type="button">Cerrar</button><button id="ven-aceptar" class="principal" type="button" hidden></button></div>
+</dialog>
+</body>
+</html>

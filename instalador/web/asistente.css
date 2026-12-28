@@ -1,0 +1,52 @@
+/* El asistente de Atalaya: el mismo grafito del panel y, a la izquierda, el faro. */
+@font-face{font-family:"IBM Plex Sans";font-weight:400;font-display:swap;src:url(/plex-400.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Sans";font-weight:500;font-display:swap;src:url(/plex-500.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Sans";font-weight:600;font-display:swap;src:url(/plex-600.woff2) format("woff2")}
+:root{--fondo:#1c1d1f;--alto:#242528;--sobre:#2b2d30;--linea:#35373b;--borde:#55585e;--texto:#f3f3f1;--medio:#d3d4d7;--suave:#b9bbc0;--ambar:#f0b63a;--rojo:#ff7a6b;--faro:#2dd4bf;--noche:#0f1a22;color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{height:100%;scrollbar-width:none}html::-webkit-scrollbar{display:none}
+body{margin:0;min-height:100%;display:grid;grid-template-columns:300px minmax(0,1fr);background:var(--fondo);color:var(--texto);font:16px/1.5 "IBM Plex Sans","Segoe UI",sans-serif}
+aside{background:var(--noche);padding:clamp(28px,7vh,64px) 32px 32px;display:flex;flex-direction:column}
+aside img{display:block;margin-left:-14px}
+.marca{margin:14px 0 0;font-size:26px;font-weight:600;line-height:1.2}
+.marca span{font-size:14px;font-weight:400;color:var(--suave)}
+#pasos{list-style:none;margin:clamp(24px,6vh,56px) 0 0;padding:0}
+#pasos li{position:relative;padding:0 0 20px 26px;color:var(--suave);line-height:20px}
+#pasos li::before{content:"";position:absolute;left:0;top:4px;width:12px;height:12px;border:2px solid var(--borde);border-radius:50%;box-sizing:border-box}
+#pasos li:not(:last-child)::after{content:"";position:absolute;left:5px;top:20px;bottom:0;width:2px;background:var(--linea)}
+#pasos li.hecho{color:var(--medio)}#pasos li.hecho::before{background:var(--faro);border-color:var(--faro)}
+#pasos li[aria-current]{color:var(--texto);font-weight:600}#pasos li[aria-current]::before{border-color:var(--faro);box-shadow:0 0 0 4px rgba(45,212,191,.2)}
+main{display:flex;flex-direction:column;padding:clamp(28px,7vh,64px) clamp(24px,6vw,88px) 28px;min-height:100vh}
+section{flex:1;max-width:640px;width:100%}
+h1{margin:0 0 10px;font-size:32px;line-height:1.15;font-weight:600;letter-spacing:-.01em;text-wrap:balance}
+p{margin:0;color:var(--medio);max-width:62ch}
+dl{display:grid;grid-template-columns:auto 1fr;gap:0 28px;margin:28px 0 20px}
+dt,dd{margin:0;padding:10px 0;border-top:1px solid var(--linea)}
+dt{font-weight:500}dd{color:var(--medio)}dd.aviso{color:var(--ambar)}
+section>label,details label{display:block;margin:18px 0 4px;font-weight:500}
+input[type=text]{width:100%;min-height:44px;padding:0 12px;font:inherit;color:var(--texto);background:var(--alto);border:1px solid var(--borde);border-radius:6px}
+.casillas{margin:16px 0 4px}
+.casillas label{display:flex;gap:12px;padding:8px 0;cursor:pointer}
+.casillas input{width:18px;height:18px;margin:3px 0 0;flex:none;accent-color:var(--texto)}
+small{display:block;font-size:14px;color:var(--suave)}
+.nota{margin-top:4px;font-size:14px;color:var(--suave)}
+details{margin-top:14px}summary{cursor:pointer;color:var(--medio);text-underline-offset:4px;text-decoration:underline}
+.ruta{margin-top:16px;overflow-wrap:anywhere;color:var(--texto);font-weight:500}
+.aviso{color:var(--ambar)}.error{margin-top:14px;color:var(--rojo)}
+#ma-pasos,#fi-avisos{list-style:none;margin:22px 0 0;padding:0}
+#ma-pasos li,#fi-avisos li{padding:10px 0;border-top:1px solid var(--linea);color:var(--medio)}
+#ma-pasos li{display:flex;justify-content:space-between;gap:16px}
+#ma-pasos li span{color:var(--suave)}
+#fi-avisos li{color:var(--ambar)}
+footer{display:flex;gap:10px;margin-top:24px}
+#seguir{margin-left:auto;order:3}#cerrar{order:1}#atras{order:2;margin-left:0}
+button{font:inherit;font-weight:500;color:inherit;background:none;border:1px solid var(--borde);border-radius:6px;min-height:44px;padding:0 18px;cursor:pointer}
+button:hover{background:var(--sobre)}
+button.principal{background:var(--texto);border-color:var(--texto);color:var(--fondo);font-weight:600}button.principal:hover{background:#fff}
+button:disabled{opacity:.6;cursor:default}
+h1:focus{outline:none}
+:focus-visible{outline:2px solid var(--faro);outline-offset:2px}
+@media(max-height:720px){aside img{width:84px;height:84px}h1{font-size:27px}body{font-size:15px}main,aside{padding-top:26px}dl{margin:16px 0 12px}dt,dd{padding:7px 0}section>label,details label{margin-top:12px}.casillas{margin:10px 0 0}.casillas label{padding:5px 0}details{margin-top:8px}footer{margin-top:14px}main{padding-bottom:18px}}
+@media(max-width:760px){body{display:block}aside{padding:20px 20px 0}aside img{width:64px;height:64px;margin-left:-8px}#pasos{display:none}main{min-height:0;padding:20px}}
+.adios{padding:48px;grid-column:1/-1;font-size:20px}
