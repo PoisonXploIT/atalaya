@@ -1,5 +1,8 @@
 # Cambios
 
+## 2.7.1 (28/12/2026)
+- Copia de seguridad: no acepta la carpeta de Atalaya aunque llegue con el nombre corto de Windows (`NOMBRE~1`).
+
 ## 2.7.0 (28/12/2026)
 - Primera versión pública.
 - `demo.py`: Atalaya con datos inventados, para verla sin capturar nada.

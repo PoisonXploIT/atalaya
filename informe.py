@@ -15,7 +15,7 @@ from pathlib import Path
 import panel
 import vigia
 
-VERSION = "2.7.0"
+VERSION = "2.7.1"
 MAX_ACCIONES = 5
 MAX_PROGRAMAS = 10
 PLANTILLA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "web", "informe.html")

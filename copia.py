@@ -52,7 +52,8 @@ def elegir(runs, destino):
     d = Path(str(destino or "").strip().strip('"'))
     if not d.is_absolute() or not d.is_dir():
         raise ValueError("esa carpeta no existe o el disco no está conectado")
-    if d.resolve() == RAIZ or RAIZ in d.resolve().parents or Path(runs).resolve() in [d.resolve(), *d.resolve().parents]:
+    raiz = Path(RAIZ).resolve()                  # en Windows, NOMBRE~1 y el nombre largo son la misma carpeta
+    if d.resolve() == raiz or raiz in d.resolve().parents or Path(runs).resolve() in [d.resolve(), *d.resolve().parents]:
         raise ValueError("la copia tiene que ir fuera de la carpeta de Atalaya")
     _apuntar(runs, destino=str(d))
 
